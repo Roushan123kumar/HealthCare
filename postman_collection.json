@@ -1,0 +1,260 @@
+{
+ "info": {
+  "name": "Healthcare Backend",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "auth": {
+  "type": "bearer",
+  "bearer": [
+   {
+    "key": "token",
+    "value": "{{token}}"
+   }
+  ]
+ },
+ "variable": [
+  {
+   "key": "base_url",
+   "value": "http://127.0.0.1:8000"
+  }
+ ],
+ "item": [
+  {
+   "name": "Register",
+   "request": {
+    "method": "POST",
+    "url": "{{base_url}}/api/auth/register/",
+    "header": [],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"name\": \"Demo User\",\n  \"email\": \"demo@example.com\",\n  \"password\": \"Str0ng!Passw0rd\"\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    },
+    "auth": {
+     "type": "noauth"
+    }
+   }
+  },
+  {
+   "name": "Login",
+   "request": {
+    "method": "POST",
+    "url": "{{base_url}}/api/auth/login/",
+    "header": [],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"email\": \"demo@example.com\",\n  \"password\": \"Str0ng!Passw0rd\"\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    },
+    "auth": {
+     "type": "noauth"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "if (pm.response.code < 300) pm.collectionVariables.set('token', pm.response.json().access);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Create patients",
+   "request": {
+    "method": "POST",
+    "url": "{{base_url}}/api/patients/",
+    "header": [],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"name\": \"Asha\",\n  \"age\": 30,\n  \"gender\": \"female\"\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "if (pm.response.code < 300) pm.collectionVariables.set('patient_id', pm.response.json().id);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "List patients",
+   "request": {
+    "method": "GET",
+    "url": "{{base_url}}/api/patients/",
+    "header": []
+   }
+  },
+  {
+   "name": "Get patients",
+   "request": {
+    "method": "GET",
+    "url": "{{base_url}}/api/patients/{{patient_id}}/",
+    "header": []
+   }
+  },
+  {
+   "name": "Update patients",
+   "request": {
+    "method": "PUT",
+    "url": "{{base_url}}/api/patients/{{patient_id}}/",
+    "header": [],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"name\": \"Asha\",\n  \"age\": 30,\n  \"gender\": \"female\"\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "Create doctors",
+   "request": {
+    "method": "POST",
+    "url": "{{base_url}}/api/doctors/",
+    "header": [],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"name\": \"Dr Rao\",\n  \"specialization\": \"Cardiology\",\n  \"email\": \"rao@example.com\"\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "if (pm.response.code < 300) pm.collectionVariables.set('doctor_id', pm.response.json().id);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "List doctors",
+   "request": {
+    "method": "GET",
+    "url": "{{base_url}}/api/doctors/",
+    "header": []
+   }
+  },
+  {
+   "name": "Get doctors",
+   "request": {
+    "method": "GET",
+    "url": "{{base_url}}/api/doctors/{{doctor_id}}/",
+    "header": []
+   }
+  },
+  {
+   "name": "Update doctors",
+   "request": {
+    "method": "PUT",
+    "url": "{{base_url}}/api/doctors/{{doctor_id}}/",
+    "header": [],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"name\": \"Dr Rao\",\n  \"specialization\": \"Cardiology\",\n  \"email\": \"rao@example.com\"\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "Assign doctor",
+   "request": {
+    "method": "POST",
+    "url": "{{base_url}}/api/mappings/",
+    "header": [],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"patient\": \"{{patient_id}}\",\n  \"doctor\": \"{{doctor_id}}\"\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "if (pm.response.code < 300) pm.collectionVariables.set('mapping_id', pm.response.json().id);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "List mappings",
+   "request": {
+    "method": "GET",
+    "url": "{{base_url}}/api/mappings/",
+    "header": []
+   }
+  },
+  {
+   "name": "Doctors of patient",
+   "request": {
+    "method": "GET",
+    "url": "{{base_url}}/api/mappings/{{patient_id}}/",
+    "header": []
+   }
+  },
+  {
+   "name": "Remove mapping",
+   "request": {
+    "method": "DELETE",
+    "url": "{{base_url}}/api/mappings/{{mapping_id}}/",
+    "header": []
+   }
+  },
+  {
+   "name": "Delete patient",
+   "request": {
+    "method": "DELETE",
+    "url": "{{base_url}}/api/patients/{{patient_id}}/",
+    "header": []
+   }
+  },
+  {
+   "name": "Delete doctor",
+   "request": {
+    "method": "DELETE",
+    "url": "{{base_url}}/api/doctors/{{doctor_id}}/",
+    "header": []
+   }
+  }
+ ]
+}
